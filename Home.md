@@ -1,6 +1,4 @@
-## User Tips
-
-### Automatically annotate models after each run of rake db:migrate and rake db:rollback
+## Tip: Automatically annotate models after each run of rake db:migrate and rake db:rollback
 
 #### Version A
 In Rails 3 using as gem - also see [the discussion on this issue](https://github.com/ctran/annotate_models/issues/23)
