@@ -1,19 +1,22 @@
 ## User Tips
 
-1. Auto-invoke on rake:db:migrate in Rails 3 using as gem - https://github.com/ctran/annotate_models/issues/23
+### Automatically annotate models after each run of rake db:migrate and rake db:rollback
 
-Add this to the end of your rake file
+#### Version A
+In Rails 3 using as gem - also see [the discussion on this issue](https://github.com/ctran/annotate_models/issues/23)
 
-```rb
-Dir["#{Gem::Specification.find_by_name("annotate").full_gem_path}/**/tasks/**/*.rake"].each {|ext| load ext}
+```ruby
+# lib/tasks/auto_annotate_models
+# Annotate models on each run of rake db:migrate
+Dir["#{Gem::Specification.find_by_name("annotate").full_gem_path}/**/tasks/**/*.rake"].each {|ext| load ext} if Rails.env.development?
 ```
 
-2. Alternative way to automatically annotate models after each run of rake db:migrate and rake db:rollback
-
-This way was tested with the current master version of `annotate` (`2.6.0.beta1`).
+#### Version B
+This way was tested with the current master version of `annotate` (`2.6.0.beta1`), as the one propose in Version A) did not work properly.
 
 ```ruby
 # Gemfile
+# Annotate models in the current master version from github
 gem 'annotate', github: 'ctran/annotate_models' # This syntax works with Bundler 1.2+
 ```
 
