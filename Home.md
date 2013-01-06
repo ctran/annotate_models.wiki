@@ -22,8 +22,7 @@ gem 'annotate', github: 'ctran/annotate_models' # This syntax works with Bundler
 # lib/tasks/auto_annotate_models.rake
 if(Rails.env.development?)
   task :set_annotation_options do
-    # You can override any of these by setting an environment variable of the
-    # same name.
+    # Just some example settings from annotate 2.6.0.beta1
     Annotate.set_defaults({
       'position_in_routes'   => "before",
       'position_in_class'    => "before",
