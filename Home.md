@@ -20,7 +20,7 @@ gem 'annotate', github: 'ctran/annotate_models' # This syntax works with Bundler
 
 ```ruby
 # lib/tasks/auto_annotate_models.rake
-if(Rails.env.development?)
+if Rails.env.development?
   task :set_annotation_options do
     # Just some example settings from annotate 2.6.0.beta1
     Annotate.set_defaults({
@@ -29,6 +29,9 @@ if(Rails.env.development?)
       'position_in_test'     => "before",
       'position_in_fixture'  => "before",
       'position_in_factory'  => "before",
+      'routes'               => 'true',
+      'show_foreign_keys'    => 'true',
+      'active_admin'         => 'true',
       'show_indexes'         => "true",
       'simple_indexes'       => "false",
       'model_dir'            => "app/models",
